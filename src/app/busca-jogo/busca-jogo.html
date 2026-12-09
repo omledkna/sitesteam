@@ -1,0 +1,68 @@
+<div class="busca-campo">
+  <svg class="busca-icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+  </svg>
+
+  <input
+    type="text"
+    class="busca-input"
+    autocomplete="off"
+    spellcheck="false"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="lista-resultados"
+    [attr.aria-expanded]="aberto()"
+    [attr.aria-activedescendant]="idAtivo()"
+    placeholder="Pesquise um jogo (ex: Elden Ring, Hollow Knight, Cyberpunk)"
+    [value]="termo()"
+    (input)="aoDigitar($event)"
+    (focus)="aoFocar()"
+    (click)="aoFocar()"
+    (keydown)="aoTeclar($event)" />
+
+  @if (buscando()) {
+    <span class="busca-status" role="status">
+      <span class="spinner"></span>
+      <span class="busca-status-texto">Buscando...</span>
+    </span>
+  }
+
+  @if (aberto()) {
+    <ul #lista class="dropdown" id="lista-resultados" role="listbox">
+      @for (item of itens(); track item.jogo.id; let i = $index) {
+        <li role="option" [id]="'opcao-busca-' + i" [attr.aria-selected]="i === indiceAtivo()">
+          <button
+            type="button"
+            class="dropdown-item"
+            [class.ativo]="i === indiceAtivo()"
+            [disabled]="item.adicionado"
+            (click)="escolher(item.jogo)">
+            <img
+              [src]="item.jogo.tiny_image"
+              [alt]="item.jogo.name"
+              width="96"
+              height="36"
+              loading="lazy"
+              decoding="async" />
+            <span class="dropdown-texto">
+              <span class="dropdown-nome">{{ item.jogo.name }}</span>
+              <small class="dropdown-meta">AppID: {{ item.jogo.id }}</small>
+            </span>
+            @if (item.adicionado) {
+              <span class="dropdown-badge no-painel">✓ No painel</span>
+            } @else if (item.preco) {
+              <span class="dropdown-badge preco">{{ item.preco }}</span>
+            }
+          </button>
+        </li>
+      } @empty {
+        <li class="dropdown-vazio">Nenhum jogo encontrado para “{{ termoLimpo() }}”.</li>
+      }
+    </ul>
+  }
+</div>

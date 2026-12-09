@@ -1,0 +1,322 @@
+:host {
+  display: block;
+  padding: 32px 20px 56px;
+  color: var(--steam-texto);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== Botões (sem filter, sem transition: all) ===== */
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--steam-branco);
+  background-color: var(--steam-verde);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 9px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--steam-verde-2);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--steam-azul);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background-color: rgba(102, 192, 244, 0.14);
+  color: var(--steam-azul);
+  border-color: rgba(102, 192, 244, 0.35);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: rgba(102, 192, 244, 0.26);
+}
+
+.btn-remover {
+  background-color: transparent;
+  color: #ee7b68;
+  border-color: rgba(217, 65, 38, 0.55);
+  padding: 5px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-remover:hover:not(:disabled) {
+  background-color: var(--steam-vermelho);
+  border-color: var(--steam-vermelho);
+  color: var(--steam-branco);
+}
+
+/* ===== Cabeçalho (cor sólida, sem sombra) ===== */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background-color: #1b2a3b;
+  border: 1px solid var(--steam-borda);
+  border-radius: 8px;
+}
+
+.topo h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--steam-branco);
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  color: var(--steam-azul);
+  font-size: 0.92rem;
+}
+
+/* Pulso feito só com transform + opacity (compositor, sem repaint) */
+.live-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--steam-verde-2);
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--steam-verde-2);
+  animation: pulsar 2s ease-out infinite;
+}
+
+@keyframes pulsar {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.acoes-topo {
+  display: flex;
+  gap: 8px;
+}
+
+.busca-container {
+  margin-bottom: 24px;
+}
+
+/* ===== Gráficos e cards (cor sólida, sem sombra) ===== */
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background-color: var(--steam-card);
+  border: 1px solid var(--steam-borda);
+  border-radius: 8px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-titulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--steam-branco);
+}
+
+.status-carregando {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--steam-azul);
+  font-size: 0.85rem;
+}
+
+/* Reserva a altura do gráfico para evitar salto de layout ao renderizar */
+apx-chart {
+  display: block;
+  min-height: 350px;
+}
+
+/* ===== Tabela ===== */
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--steam-azul);
+  border-bottom: 1px solid var(--steam-card-2);
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(42, 71, 94, 0.45);
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: rgba(102, 192, 244, 0.06);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.nome-jogo {
+  color: var(--steam-branco);
+  font-weight: 600;
+}
+
+.app-id {
+  margin-left: 6px;
+  color: var(--steam-mudo);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  color: var(--steam-branco);
+}
+
+.col-acao {
+  text-align: right;
+}
+
+.vazio {
+  text-align: center;
+  color: var(--steam-mudo);
+  padding: 28px 14px;
+}
+
+/* ===== Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-preco {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--steam-branco);
+}
+
+.badge-preco.gratis {
+  background-color: var(--steam-verde);
+  color: var(--steam-branco);
+}
+
+.badge-preco.indisponivel {
+  background-color: rgba(127, 152, 173, 0.15);
+  color: var(--steam-mudo);
+}
+
+.nota-alta {
+  background-color: rgba(117, 176, 34, 0.2);
+  color: #9ad241;
+}
+
+.nota-media {
+  background-color: rgba(227, 179, 65, 0.18);
+  color: var(--steam-amarelo);
+}
+
+.nota-baixa {
+  background-color: rgba(217, 65, 38, 0.18);
+  color: #ee7b68;
+}
+
+.nota-sem {
+  background-color: rgba(127, 152, 173, 0.15);
+  color: var(--steam-mudo);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 640px) {
+  :host {
+    padding: 16px 12px 40px;
+  }
+
+  .topo {
+    padding: 16px;
+  }
+
+  .topo h1 {
+    font-size: 1.25rem;
+  }
+
+  .acoes-topo {
+    width: 100%;
+  }
+
+  .acoes-topo .btn {
+    flex: 1;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}

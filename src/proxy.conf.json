@@ -1,0 +1,18 @@
+{
+  "/steam-api": {
+    "target": "https://api.steampowered.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/steam-api": ""
+    }
+  },
+  "/steam-store": {
+    "target": "https://store.steampowered.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/steam-store": ""
+    }
+  }
+}

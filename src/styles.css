@@ -1,0 +1,80 @@
+/* Estilos globais — tema escuro estilo Steam (leve: sem background fixed, sem filtros) */
+:root {
+  --steam-bg-1: #1b2838;
+  --steam-bg-2: #171a21;
+  --steam-card: #16202d;
+  --steam-card-2: #2a475e;
+  --steam-texto: #c7d5e0;
+  --steam-branco: #ffffff;
+  --steam-azul: #66c0f4;
+  --steam-verde: #5c7e10;
+  --steam-verde-2: #75b022;
+  --steam-borda: rgba(102, 192, 244, 0.18);
+  --steam-vermelho: #d94126;
+  --steam-amarelo: #e3b341;
+  --steam-mudo: #7f98ad;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Gradiente rolando junto com o conteúdo (sem background-attachment: fixed) */
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #171a21 linear-gradient(180deg, #1b2838 0%, #171a21 100%) no-repeat;
+  color-scheme: dark;
+  /* Herdado por todos os elementos roláveis (sem seletor universal) */
+  scrollbar-width: thin;
+  scrollbar-color: #2a475e #16202d;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Motiva Sans', 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--steam-texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+::selection {
+  background: var(--steam-azul);
+  color: #0e1722;
+}
+
+/* Spinner compartilhado (anima só transform → roda no compositor) */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(102, 192, 244, 0.25);
+  border-top-color: var(--steam-azul);
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

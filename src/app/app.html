@@ -1,0 +1,114 @@
+<main class="container">
+  <header class="topo">
+    <div>
+      <h1><span class="live-dot" aria-hidden="true"></span>Dashboard Steam — Tempo Real</h1>
+      <p class="subtitulo">Dados ao vivo de jogadores simultâneos, avaliações e preços (BRL)</p>
+    </div>
+    <div class="acoes-topo">
+      <button type="button" class="btn btn-secundario" (click)="restaurarPadrao()" [disabled]="carregando()">
+        Restaurar Padrão
+      </button>
+      <button type="button" class="btn" (click)="atualizarDados()" [disabled]="carregando()">
+        {{ carregando() ? 'Atualizando...' : 'Atualizar Dados' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="busca-container">
+    <app-busca-jogo [idsNoPainel]="idsNoPainel()" (jogoSelecionado)="adicionarJogo($event)"></app-busca-jogo>
+  </section>
+
+  <section class="graficos">
+    <div class="card">
+      <apx-chart
+        [series]="playersSeries()"
+        [chart]="playersChart"
+        [plotOptions]="playersPlot"
+        [xaxis]="playersXaxis()"
+        [colors]="playersColors"
+        [theme]="tema"
+        [grid]="grid"
+        [states]="estados"
+        [dataLabels]="playersDataLabels"
+        [tooltip]="playersTooltip"
+        [title]="playersTitle">
+      </apx-chart>
+    </div>
+
+    <div class="card">
+      <apx-chart
+        [series]="notaSeries()"
+        [chart]="notaChart"
+        [plotOptions]="notaPlot"
+        [xaxis]="notaXaxis()"
+        [yaxis]="notaYaxis"
+        [colors]="notaColors"
+        [theme]="tema"
+        [grid]="grid"
+        [states]="estados"
+        [dataLabels]="notaDataLabels"
+        [tooltip]="notaTooltip"
+        [title]="notaTitle">
+      </apx-chart>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-cabecalho">
+      <h2 class="card-titulo">Resumo da Loja Steam (Brasil)</h2>
+      @if (pendentes() > 0) {
+        <span class="status-carregando" role="status">
+          <span class="spinner"></span>
+          Carregando dados do novo jogo...
+        </span>
+      }
+    </div>
+
+    <div class="tabela-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Jogadores Online</th>
+            <th>Metacritic</th>
+            <th>Preço na Loja</th>
+            <th class="col-acao">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (linha of linhas(); track linha.appId) {
+            <tr>
+              <td>
+                <strong class="nome-jogo">{{ linha.nome }}</strong>
+                <small class="app-id">#{{ linha.appId }}</small>
+              </td>
+              <td class="num">{{ linha.jogadores }}</td>
+              <td>
+                <span class="badge" [class]="linha.classeNota">{{ linha.nota }}</span>
+              </td>
+              <td>
+                <span
+                  class="badge badge-preco"
+                  [class.gratis]="linha.gratis"
+                  [class.indisponivel]="linha.indisponivel">
+                  {{ linha.preco }}
+                </span>
+              </td>
+              <td class="col-acao">
+                <button type="button" class="btn btn-remover" (click)="removerJogo(linha.appId)">
+                  Remover
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="vazio">
+                Nenhum jogo no painel. Pesquise acima ou clique em “Restaurar Padrão”.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
